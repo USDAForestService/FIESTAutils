@@ -328,12 +328,12 @@ add0unit <- function(x, xvar, uniquex, unitvar=NULL, xvar.add0=FALSE,
         
       }
     } else {
-     
+
       ## Match classes of byvars in x with byvars in uniquex
       xchk <- check.matchclass(uniquex, x, byvars)
       uniquex <- xchk$tab1
       x <- xchk$tab2
-      
+   
       ## Merge uniquex to x
       x <- merge(uniquex, x, by=byvars, all.y=TRUE)
     }

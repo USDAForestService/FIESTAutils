@@ -54,7 +54,7 @@ MAest.ps <- function(y,
 
   NBRPLT <- length(y)
   NBRPLT.gt0 <- sum(y > 0)
-  
+
   estps <- tryCatch(mase::postStrat(y = y,
                                     xsample = x_sample,
                                     xpop = x_pop,
@@ -206,7 +206,7 @@ MAest.greg <- function(y,
 
   ## Return survey weights
   if (getweights) {
-    if (any(estgreg$weights < 0)) {
+    if (!all(is.na(estgreg$weights)) && any(estgreg$weights < 0)) {
       message("model resulted in negatives... indicating model instability")
     }
     returnlst$weights <- estgreg$weights / N
@@ -742,29 +742,29 @@ MAest.unit <- function(unit,
     prednames.unit <- prednames
   }
 
-  if (nrow(dat.unit) == 0 || sum(!is.na(dat.unit[[domain]])) == 0) {
+#   if (nrow(dat.unit) == 0 || sum(!is.na(dat.unit[[domain]])) == 0) {
+# 
+#     if (domain == "TOTAL") {
+#       unitest <- data.table(unit=unit, domain=1, nhat=0, nhat.var=0, NBRPLT=0, NBRPLT.gt0=0)
+#     } else {
+#       unitest <- data.table(unit=unit, domain="TOTAL", nhat=0, nhat.var=0, NBRPLT=0, NBRPLT.gt0=0)
+#     }
 
-    if (domain == "TOTAL") {
-      unitest <- data.table(unit=unit, domain=1, nhat=0, nhat.var=0, NBRPLT=0, NBRPLT.gt0=0)
-    } else {
-      unitest <- data.table(unit=unit, domain="TOTAL", nhat=0, nhat.var=0, NBRPLT=0, NBRPLT.gt0=0)
-    }
-
-    setnames(unitest, c("unit", "domain"), c(unitvar, domain))
-
-    predselect <- data.table(unit=unit, domain=1, unitlut[FALSE, c(prednames.unit,strvar), with=FALSE])
-    setnames(predselect, c("unit", "domain"), c(unitvar, domain))
-    returnlst <- list(unitest = unitest, predselect = predselect)
-
-    if (getweights) {
-      weights <- data.frame(unit=unit, domain=1, id=cuniqueid, weights=NA)
-      setnames(weights, "id", cuniqueid)
-      returnlst$weights <- weights
-    }
-
-    return(returnlst)
-
-  }
+#     setnames(unitest, c("unit", "domain"), c(unitvar, domain))
+# 
+#     predselect <- data.table(unit=unit, domain=1, unitlut[FALSE, c(prednames.unit,strvar), with=FALSE])
+#     setnames(predselect, c("unit", "domain"), c(unitvar, domain))
+#     returnlst <- list(unitest = unitest, predselect = predselect)
+# 
+#     if (getweights) {
+#       weights <- data.frame(unit=unit, domain=1, id=cuniqueid, weights=NA)
+#       setnames(weights, "id", cuniqueid)
+#       returnlst$weights <- weights
+#     }
+# 
+#     return(returnlst)
+# 
+#   }
 
 #print(c(cuniqueid, strvar, prednames.unit))
   setkeyv(dat.unit, cuniqueid)
