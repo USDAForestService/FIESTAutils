@@ -306,9 +306,10 @@ check.extents <- function(bbox1, bbox2, showext=FALSE, layer1nm=NULL,
   
 
   ## percent of bbox2 within bbox1
-  intpct1 <- tabulateIntersections(layer1 = bbox1sf,
-                                   layer1fld = "fld", 
-                                   layer2 = bbox2sf)$int.pct
+  intpct1 <- suppressWarnings(
+    tabulateIntersections(layer1 = bbox1sf,
+                          layer1fld = "fld", 
+                          layer2 = bbox2sf))$int.pct
 
   if (showext) {
     bbox12sfc <- append(bbox1sfc, bbox2sfc)
@@ -326,10 +327,10 @@ check.extents <- function(bbox1, bbox2, showext=FALSE, layer1nm=NULL,
       return(NULL)
     }
   } else {
-    if (intpct1 < 100 && !quiet) {
-      message(layer2nm, " is not completely contained within ", layer1nm)
-      message("...intersection of ", intpct1, "%")
-    }
+    # if (intpct1 < 100 && !quiet) {
+    #   message(layer2nm, " is not completely contained within ", layer1nm)
+    #   message("...intersection of ", intpct1, "%")
+    # }
     return(intpct1)
   }
 }
