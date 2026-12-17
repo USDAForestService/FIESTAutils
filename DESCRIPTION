@@ -59,4 +59,4 @@ URL: https://github.com/USDAForestService/FIESTAutils
 BugReports: https://github.com/USDAForestService/FIESTAutils/issues
 Encoding: UTF-8
 LazyData: true
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2
